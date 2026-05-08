@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { FileText, Loader2, Cloud } from "lucide-react";
 import axios from "axios";
+import { Analytics } from '@vercel/analytics/react';
 
 type DownloadStatus = "IDLE" | "VALIDATING" | "NOTIFYING" | "SYNCING" | "DOWNLOADING" | "COMPLETED" | "ERROR";
 
@@ -104,7 +105,9 @@ export default function App() {
   const isProcessing = status !== "IDLE" && status !== "COMPLETED" && status !== "ERROR";
 
   return (
-    <div className="min-h-screen bg-[#f3f2f1] font-sans flex items-center justify-center p-4">
+    <>
+      <Analytics />
+      <div className="min-h-screen bg-[#f3f2f1] font-sans flex items-center justify-center p-4">
       <motion.div 
         initial={{ opacity: 0, shadow: "none" }}
         animate={{ opacity: 1 }}
@@ -221,5 +224,6 @@ export default function App() {
         )}
       </motion.div>
     </div>
+    </>
   );
 }
